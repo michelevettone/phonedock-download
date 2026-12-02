@@ -1,22 +1,21 @@
 # PhoneDock downloads
 
-PhoneDock is a native iOS/iPadOS dashboard for your desk. It pairs with **PhoneDockAgent**, a small desktop companion (macOS menu bar app, Windows tray app), over local HTTPS: the agent supplies data and runs the actions you configure, while layouts and widgets stay on the device.
+PhoneDock is a native iOS/iPadOS dashboard for your desk. It pairs with **PhoneDockAgent**, a small desktop companion (macOS menu bar app, Windows tray app), over local HTTPS: the agent owns the layout, supplies data and runs the actions you configure; the iPhone/iPad app renders the layout and sends only action IDs.
 
 This repository hosts only the **prebuilt PhoneDockAgent binaries and their checksums**. It contains no source code.
 
 - Main project (source): <https://github.com/michelevettone/phonedock> — **private for now**, the link may not open until it is made public.
 - Website source: <https://github.com/michelevettone/phonedock-site>
 
-## Download
+## Current release: v0.1.0
 
-**No release has been published yet.** When one is, downloads will be on the Releases page:
-<https://github.com/michelevettone/phonedock-download/releases>
+- macOS Apple silicon: [PhoneDockAgent-0.1.0-macOS.zip](https://github.com/michelevettone/phonedock-download/releases/latest/download/PhoneDockAgent-0.1.0-macOS.zip)
+- Windows x64: [PhoneDockAgent-0.1.0-Windows-x64.zip](https://github.com/michelevettone/phonedock-download/releases/latest/download/PhoneDockAgent-0.1.0-Windows-x64.zip)
+- Checksums: [SHA256SUMS.txt](https://github.com/michelevettone/phonedock-download/releases/latest/download/SHA256SUMS.txt)
+- Release notes: [`RELEASES/v0.1.0.md`](RELEASES/v0.1.0.md)
 
-| Platform | File | Notes |
-| --- | --- | --- |
-| macOS | `PhoneDockAgent-macOS-vX.Y.Z.zip` | a `.dmg` may be published when available |
-| Windows | `PhoneDockAgent-Windows-vX.Y.Z.zip` | an `.msi` may be published when available |
-| All | `SHA256SUMS.txt` | SHA-256 for every asset in the release |
+macOS is signed with Developer ID but not notarized; Windows is unsigned. See the release notes for
+Gatekeeper, SmartScreen and the SHA-256 check.
 
 Requirements:
 
@@ -31,14 +30,14 @@ Every release ships a `SHA256SUMS.txt`. Check the archive before opening it.
 macOS / Linux:
 
 ```sh
-shasum -a 256 PhoneDockAgent-macOS-vX.Y.Z.zip
-# or: sha256sum PhoneDockAgent-macOS-vX.Y.Z.zip
+shasum -a 256 PhoneDockAgent-0.1.0-macOS.zip
+# or: sha256sum PhoneDockAgent-0.1.0-macOS.zip
 ```
 
 Windows (PowerShell):
 
 ```powershell
-Get-FileHash .\PhoneDockAgent-Windows-vX.Y.Z.zip -Algorithm SHA256
+Get-FileHash .\PhoneDockAgent-0.1.0-Windows-x64.zip -Algorithm SHA256
 ```
 
 Compare the printed hash with the line for that file in `SHA256SUMS.txt`. They must match exactly. If they do not, do not run the binary: delete it and open an issue in this repository.
@@ -68,6 +67,8 @@ Only bypass these warnings when the checksum matches and you trust the source. T
 
 ## For maintainers
 
+- Package the agents from the source repo with `agent/mac/scripts/build-app.sh` (macOS) and
+  `agent/windows/scripts/publish.ps1 -Version X.Y.Z` (Windows).
 - `scripts/checksums.sh <file>...` writes `SHA256SUMS.txt` next to the files (all files must be in one directory).
 - `scripts/verify.sh <release-dir>` checks a staged release against its `SHA256SUMS.txt`.
 - `RELEASE.md` has the step-by-step release checklist.
@@ -77,8 +78,8 @@ Release assets live on GitHub Releases, not in git; the binary archives are igno
 Naming convention inside `releases/vX.Y.Z/`:
 
 ```
-PhoneDockAgent-macOS-vX.Y.Z.zip
-PhoneDockAgent-Windows-vX.Y.Z.zip
+PhoneDockAgent-0.1.0-macOS.zip
+PhoneDockAgent-0.1.0-Windows-x64.zip
 SHA256SUMS.txt
 ```
 
