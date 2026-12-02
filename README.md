@@ -14,7 +14,7 @@ This repository hosts only the **prebuilt PhoneDockAgent binaries and their chec
 - Checksums: [SHA256SUMS.txt](https://github.com/michelevettone/phonedock-download/releases/latest/download/SHA256SUMS.txt)
 - Release notes: [`RELEASES/v0.1.0.md`](RELEASES/v0.1.0.md)
 
-macOS is signed with Developer ID but not notarized; Windows is unsigned. See the release notes for
+macOS is signed with Developer ID and notarized by Apple; Windows is unsigned. See the release notes for
 Gatekeeper, SmartScreen and the SHA-256 check.
 
 Requirements:
